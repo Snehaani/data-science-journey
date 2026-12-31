@@ -1,0 +1,38 @@
+D-3                                                    Date: 28/12/26
+Radhe Radhe.
+
+Suffixes in the merge just join the columns from two tables using the id.
+It's that simple.
+
+After each merge do the row count check.
+This makes that the merge is valid. If not it's gonna be wrong.
+
+print("after customers", len(m1))
+It shows the count of m1 & we can compare it with the original length
+of the orders & customers.
+
+Concat for stacking -> just like "Union All"
+If we want to show up the result one below the other then we can
+make use of concat; (ignore_index = True)
+
+dropna(subset = ["order_id", "customer_id"], how="all")
+-> how="all" means if any both orderid & custid is not present then
+it will drop off.
+By default how="any" will be there in that if any one value is missing
+then it drops off.
+
+
+DECISION GUIDE
+
+1. Missing key identifier, such as order id.
+   Drop the row because it is unusable.
+
+2. Missing category label: fill it with unknown.
+   So you keep the row for revenue totals.
+
+3. Missing number like weight: fill with median,
+   or leave missing if any analysis doesn't need it.
+
+4. Missing delivery date on a cancelled order.
+   This is meaningful not an error.
+   The order was never delivered. Keep it missing.
